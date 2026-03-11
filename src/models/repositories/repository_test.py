@@ -12,5 +12,39 @@ def test_insert_document():
 
 @pytest.mark.skip(reason="insert in database")
 def test_insert_list_documents():
-    Repository(conn).insert_list_documents([{"name": "Alisson Abreu"}, {"estadocivil": "casado"}])
-    
+    Repository(conn).insert_list_documents([{"name": "Alisson Abreu"}, {"estadocivil": "solteiro"}])
+
+@pytest.mark.skip(reason="insert in database")   
+def test_select_many():
+    response = Repository(conn).select_many({"estadocivil": "casado"})
+    print()
+    print(response)
+    for doc in response:
+        print(doc)
+       
+@pytest.mark.skip(reason="insert in database") 
+def test_select_one():
+    response = Repository(conn).select_many({"estadocivil": "casado"})
+    print()
+    print(response)
+
+@pytest.mark.skip(reason="insert in database")
+def test_select_many_with_proterties():
+    response = Repository(conn).select_many_with_properties({"estadocivil": "casado"})
+    print()
+    print(response)
+    for doc in response:
+        print(doc)
+
+@pytest.mark.skip(reason="insert in database")
+def test_select_if_property_exists():
+    response = Repository(conn).select_if_property_exists()
+    print()
+    print(response)
+    for doc in response:
+        print(doc)
+        print()
+
+def test_select_by_object_id():
+    response = Repository(conn).select_by_object_id("69ae24b12457e6e7aff8a4b3")
+    print(response)
