@@ -35,3 +35,24 @@ class Repository:
     def select_by_object_id(self, object_id: str) -> dict:
         collection = self.__connection_handler.get_collection(self.__collection_name)
         return collection.find_one({ "_id": ObjectId(object_id) })
+
+    def edit_registry(self, filter: str) -> None:
+        collection = self.__connection_handler.get_collection(self.__collection_name)
+        collection.update_one(
+            { "name": filter },
+            { "$set": { "age": 20 } }
+        )
+
+    def edit_registry_many(self) -> None:
+        collection = self.__connection_handler.get_collection(self.__collection_name)
+        collection.update_many(
+            { "adress": { "$exists": True} },
+            { "$set": { "adress": "Rua Amanda de Souza" } }
+        )
+
+    def edit_registry_with_increment(self, filter: str) -> None:
+        collection = self.__connection_handler.get_collection(self.__collection_name)
+        collection.update_one(
+            { "name": filter },
+            { "$inc": { "age": 20 } }
+        )

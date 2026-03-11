@@ -8,7 +8,7 @@ conn = db_connection_handler.get_connection()
 
 @pytest.mark.skip(reason="insert in database")
 def test_insert_document():
-    Repository(conn).insert_document({"name": "Alisson Abreu"})
+    Repository(conn).insert_document({"name": "Gael Rocha Abreu", "age": 1, "adress": "Rua Domingos Tabajara" })
 
 @pytest.mark.skip(reason="insert in database")
 def test_insert_list_documents():
@@ -45,6 +45,19 @@ def test_select_if_property_exists():
         print(doc)
         print()
 
+@pytest.mark.skip(reason="insert in database")
 def test_select_by_object_id():
     response = Repository(conn).select_by_object_id("69ae24b12457e6e7aff8a4b3")
     print(response)
+
+@pytest.mark.skip(reason="insert in database")
+def test_edit_registry():
+    Repository(conn).edit_registry('Alisson Abreu')
+
+@pytest.mark.skip(reason="insert in database")
+def test_edit_registry_many():
+    Repository(conn).edit_registry_many()
+
+@pytest.mark.skip(reason="insert in database")
+def test_edit_registry_with_increment():
+    Repository(conn).edit_registry_with_increment('Alisson Abreu')
