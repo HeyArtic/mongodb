@@ -56,3 +56,11 @@ class Repository:
             { "name": filter },
             { "$inc": { "age": 20 } }
         )
+
+    def delete_registry(self) -> None:
+        collection = self.__connection_handler.get_collection(self.__collection_name)
+        collection.delete_one({ "_id": ObjectId('69b0d0902524f7e3141a7892') })
+
+    def delete_registry_many(self) -> None:
+        collection = self.__connection_handler.get_collection(self.__collection_name)
+        collection.delete_many({ "adress": { "$exists" : True } })

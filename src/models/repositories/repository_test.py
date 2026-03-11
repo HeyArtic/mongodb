@@ -61,3 +61,11 @@ def test_edit_registry_many():
 @pytest.mark.skip(reason="insert in database")
 def test_edit_registry_with_increment():
     Repository(conn).edit_registry_with_increment('Alisson Abreu')
+
+@pytest.mark.skip(reason="insert in database")
+def test_delete_registry():
+    Repository(conn).delete_registry()
+
+@pytest.mark.skip(reason="insert in database")
+def test_delete_registry_many():
+    Repository(conn).delete_registry_many()
