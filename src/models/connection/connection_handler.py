@@ -14,3 +14,5 @@ class DBConnectionHandler:
 
     def get_connection(self):
         return self.__conn
+    
+db_connection_handler = DBConnectionHandler()

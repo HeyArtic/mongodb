@@ -1,7 +1,7 @@
 from bson import ObjectId
-from src.models.repositories.interfaces.orders_interface import OrdersInterface
+from src.models.repositories.interfaces.orders_interface import Repositoryinterface
 
-class Repository(OrdersInterface):
+class Repository(Repositoryinterface):
     def __init__(self, connection_handler):
         self.__connection_handler = connection_handler
         self.__collection_name = "orders"
