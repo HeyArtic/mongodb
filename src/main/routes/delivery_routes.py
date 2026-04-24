@@ -2,12 +2,15 @@ from flask import Blueprint, request, jsonify
 from src.main.http_types.http_request import HttpRequest
 from src.main.http_types.http_response import HttpResponse
 
+from src.main.composer.registry_order_composer import registry_order_composer
+
 
 delivery_routes = Blueprint('delivery_routes', __name__)
 
 @delivery_routes.route('/delivery/order', methods=['POST'])
 def registry_order():
-    print(request.json)
+    user_case = registry_order_composer()
     http_request = HttpRequest(body=request.json)
-    http_response = HttpResponse(body=http_request.body, status_code=200)
-    return jsonify(http_response.body), http_response.status_code
+    response = user_case.registry(http_request)
+
+    return jsonify(response.body), response.status_code
