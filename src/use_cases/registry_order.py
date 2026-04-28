@@ -2,6 +2,7 @@ from src.models.repositories.interfaces.orders_interface import Repositoryinterf
 from src.main.http_types.http_request import HttpRequest
 from src.main.http_types.http_response import HttpResponse
 from src.validators.registry_order_validator import registry_order_validator
+from src.errors.types.error_handler import error_handler
 
 from datetime import datetime
 
@@ -20,7 +21,7 @@ class RegistryOrder:
             return self.__format_response(1, True, 200)
         
         except Exception as e:
-            return self.__format_response(0, False, 400)
+            return error_handler(e)
         
     def __validate_body(self, body: dict) -> None:
         registry_order_validator(body)
