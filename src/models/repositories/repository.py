@@ -37,11 +37,11 @@ class Repository(Repositoryinterface):
         collection = self.__connection_handler.get_collection(self.__collection_name)
         return collection.find_one({ "_id": ObjectId(object_id) })
 
-    def edit_registry(self, filter: str) -> None:
+    def edit_registry(self, order_id: str, update_fields: dict) -> None:
         collection = self.__connection_handler.get_collection(self.__collection_name)
         collection.update_one(
-            { "name": filter },
-            { "$set": { "age": 20 } }
+            { "_id": ObjectId(order_id) },
+            { "$set": update_fields }
         )
 
     def edit_registry_many(self) -> None:

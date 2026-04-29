@@ -30,7 +30,7 @@ class Repositoryinterface(ABC):
         pass
 
     @abstractmethod
-    def edit_registry(self, filter: str) -> None:
+    def edit_registry(self, order_id: str, update_fields: dict) -> None:
         pass
 
     @abstractmethod
