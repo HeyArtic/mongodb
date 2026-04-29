@@ -3,6 +3,7 @@ from src.main.http_types.http_request import HttpRequest
 from src.main.http_types.http_response import HttpResponse
 from src.errors.types.error_handler import error_handler
 from src.errors.types.http_not_found import HttpNotFoundError
+
 class RegistryFinder:
     def __init__(self, orders_repository: Repositoryinterface) -> None:
         self.__orders_repository = orders_repository
@@ -20,6 +21,7 @@ class RegistryFinder:
         return order
     
     def __format_response(self, order: dict) -> HttpResponse:
+        order["_id"] = str(order["_id"])
         return HttpResponse(
             body={
                 "data": {
